@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RATAPLAN | Ingeniería Estructural & Documentación Técnica</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primario: #FF5E14;
+            --oscuro: #151515;
+            --oscuro-tarjeta: #1E1E1E;
+            --gris-fondo: #F8F9FA;
+            --gris-borde: #E0E0E0;
+            --blanco: #FFFFFF;
+            --texto: #333333;
+            --texto-suave: #666666;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--texto);
+            line-height: 1.6;
+            background-color: var(--blanco);
+        }
+
+        /* Nav */
+        nav {
+            background: rgba(21, 21, 21, 0.98);
+            padding: 0 8%;
+            height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0; width: 100%; z-index: 2000;
+            border-bottom: 3px solid var(--primario);
+        }
+
+        nav .logo { color: var(--blanco); font-weight: 800; font-size: 1.8rem; text-decoration: none; letter-spacing: 1px; }
+        nav .logo span { color: var(--primario); }
+
+        nav ul { display: flex; list-style: none; gap: 30px; align-items: center; }
+        nav ul li a { 
+            color: var(--blanco); 
+            text-decoration: none; 
+            font-size: 0.85rem; 
+            font-weight: 700; 
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        nav ul li a:hover { color: var(--primario); }
+
+        /* Swiper Hero */
+        .swiper { width: 100%; height: 90vh; margin-top: 90px; }
+        .swiper-slide {
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            position: relative;
+        }
+        .swiper-slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(15,15,15,0.9) 0%, rgba(15,15,15,0.4) 100%);
+        }
+
+        /* Imágenes del Slider de Servicios */
+        .slide-bg-1 { 
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+                url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat !important; 
+        }
+        .slide-bg-2 { 
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                              url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1600&auto=format&fit=crop'); 
+        }
+        .slide-bg-3 { 
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                              url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1600&auto=format&fit=crop'); 
+        }
+        .slide-bg-4 { 
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                              url('https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?q=80&w=1600&auto=format&fit=crop'); 
+        }
+        .slide-bg-5 { 
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                              url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop'); 
+        }
+
+        .hero-content { color: white; max-width: 800px; z-index: 10; }
+        .hero-tag {
+            background: var(--primario);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+            border-radius: 2px;
+        }
+        .hero-content h1 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #DDD;
+            margin-bottom: 30px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+        }
+
+        /* Botones estilo Pill Blanco brillante con Glow Effect */
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #FFFFFF;
+            color: #0F172A;
+            padding: 18px 42px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-transform: none;
+            letter-spacing: 0.2px;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.35), 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: none;
+        }
+
+        .btn-cta:hover { 
+            background: #FFFFFF;
+            color: var(--primario);
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 0 45px rgba(255, 255, 255, 0.95), 
+                        0 0 15px rgba(255, 255, 255, 0.6), 
+                        0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-form-enviar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--primario);
+            color: #FFFFFF;
+            padding: 18px 36px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.35s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 6px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 94, 20, 0.35);
+        }
+
+        .btn-form-enviar:hover {
+            background: #E04E0B;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(255, 94, 20, 0.5);
+            color: #FFFFFF;
+        }
+
+        /* Barra de Métricas / Confianza (Efecto Hover Interactivo) */
+        /* Barra de Métricas con Animación Continua */
+        .metrics-bar {
+            background: var(--oscuro);
+            color: white;
+            padding: 50px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            border-bottom: 1px solid #222;
+        }
+
+        .metric-item { 
+            text-align: center; 
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 94, 20, 0.15);
+            /* Animación de flotación contínua arriba/abajo */
+            animation: floatMetric 4s ease-in-out infinite;
+        }
+
+        /* Desfase de tiempos para que no se muevan todas al mismo tiempo */
+        .metric-item:nth-child(2) { animation-delay: 1.3s; }
+        .metric-item:nth-child(3) { animation-delay: 2.6s; }
+
+        .metric-icon {
+            font-size: 2.2rem;
+            color: var(--primario);
+            margin-bottom: 12px;
+            display: inline-block;
+            /* Efecto de resplandor sutil en el ícono */
+            filter: drop-shadow(0 0 8px rgba(255, 94, 20, 0.6));
+        }
+
+        /* Animación especial de rotación para el ícono de BIM */
+        .spin-continuous {
+            animation: spinSlow 12s linear infinite;
+        }
+
+        /* Animación de pulso latente para el ícono de APU */
+        .pulse-continuous {
+            animation: pulseSlow 2s ease-in-out infinite;
+        }
+
+        .metric-number { 
+            font-size: 2.6rem; 
+            font-weight: 800; 
+            color: #FF5E14; 
+            /* Resplandor neón contínuo en el texto */
+            text-shadow: 0 0 18px rgba(255, 94, 20, 0.7);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .metric-label { 
+            font-size: 0.85rem; 
+            color: #DDD; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Keyframes de las animaciones */
+        @keyframes floatMetric {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulseSlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+
+        /* Secciones */
+        section { padding: 60px 10%; scroll-margin-top: 90px; }
+        .titulo-seccion { text-align: center; margin-bottom: 50px; }
+        .titulo-seccion h2 { font-size: 2.2rem; color: var(--oscuro); font-weight: 800; text-transform: uppercase; }
+        .titulo-seccion p { color: var(--texto-suave); font-family: 'Roboto', sans-serif; margin-top: 8px; font-size: 1rem; }
+
+        /* Grid de Servicios (Efecto Hover Técnico Avanzado) */
+        /* Grid y Flip Cards 3D para Servicios */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card-servicio {
+            background-color: transparent;
+            min-height: 280px;
+            perspective: 1000px; /* Sensación de profundidad 3D */
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 8px;
+        }
+
+        .card-servicio:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--gris-borde);
+        }
+
+        /* Frente de la tarjeta */
+        .card-front {
+            background: var(--blanco);
+            border-top: 4px solid var(--primario);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+
+        .card-front .icon {
+            font-size: 2.8rem;
+            color: var(--primario);
+            margin-bottom: 20px;
+        }
+
+        .card-front h3 {
+            font-size: 1.25rem;
+            color: var(--oscuro);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .card-front .flip-hint {
+            margin-top: 15px;
+            font-size: 0.75rem;
+            color: var(--primario);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Dorso de la tarjeta */
+        .card-back {
+            background: var(--oscuro);
+            color: var(--blanco);
+            transform: rotateY(180deg);
+            border: 1px solid var(--primario);
+            box-shadow: 0 12px 30px rgba(255, 94, 20, 0.25);
+        }
+
+        .card-back p {
+            font-size: 0.9rem;
+            color: #DDD;
+            font-family: 'Roboto', sans-serif;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-card-back {
+            background: var(--primario);
+            color: #FFFFFF;
+            padding: 10px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-card-back:hover {
+            background: #FFFFFF;
+            color: var(--primario);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Formulario Cotizador */
+        .form-container {
+            background: var(--blanco);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--gris-borde);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group-full { grid-column: span 2; }
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--gris-borde);
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .form-control:focus { border-color: var(--primario); }
+
+        /* Tarjetas de Información de Contacto Directo */
+
+        /* Botones de Contacto Compactos y Minimalistas */
+        .contacto-info-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .btn-social-contact {
+            width: 70px;
+            height: 70px;
+            background: var(--blanco);
+            border: 2px solid var(--gris-borde);
+            border-radius: 50%; /* Circulares estilo app */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primario);
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .btn-social-contact:hover {
+            background: var(--primario);
+            color: #FFFFFF;
+            transform: translateY(-5px) scale(1.1);
+            border-color: var(--primario);
+            box-shadow: 0 10px 25px rgba(255, 94, 20, 0.4);
+        }
+
+        /* Tooltip con el nombre al pasar el cursor */
+        .btn-social-contact::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: -35px;
+            background: var(--oscuro);
+            color: #FFF;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .btn-social-contact:hover::after {
+            opacity: 1;
+            visibility: visible;
+            bottom: -40px;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25d366; color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 32px; z-index: 3000; text-decoration: none;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+            transition: 0.3s;
+        }
+        .whatsapp-btn:hover { transform: scale(1.08); background: #128C7E; }
+
+        footer { background: var(--oscuro); color: #888; padding: 40px 10%; text-align: center; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group-full { grid-column: span 1; }
+            section { padding: 60px 6%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">RATA<span>PLAN</span></a>
+        <ul>
+            <li><a href="#">INICIO</a></li>
+            <li><a href="#servicios">SERVICIOS</a></li>
+            <li><a href="#cotizacion">COTIZACIÓN</a></li>
+            <li><a href="#contacto">CONTACTO</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Slider -->
+    <header class="swiper mySwiper">
+    <div class="swiper-wrapper">
+        <!-- Slide 1 -->
+        <div class="swiper-slide slide-bg-1">
+            <div class="hero-content" data-aos="fade-right">
+                <span class="hero-tag">Ingeniería & Cálculo</span>
+                <h1>CÁLCULO Y VERIFICACIÓN ESTRUCTURAL</h1>
+                <p>Dimensionamiento seguro en hormigón armado, estructuras metálicas y madera bajo norma sismorresistente.</p>
+                <a href="#cotizacion" class="btn-cta">Cotizar Cálculo</a>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide slide-bg-2">
+            <div class="hero-content">
+                <span class="hero-tag">Gestión Técnica</span>
+                <h1>APROBACIONES EN DPDU</h1>
+                <p>Confección y tramitación de carpetas técnicas, visados y planos ejecutivos para aprobación oficial.</p>
+                <a href="#cotizacion" class="btn-cta">Iniciar Gestiones</a>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide slide-bg-3">
+            <div class="hero-content">
+                <span class="hero-tag">Trámites & Obra</span>
+                <h1>FACTIBILIDADES Y FINALES DE OBRA</h1>
+                <p>Certificados de habitabilidad, factibilidades de servicios e inspecciones para cierre de expediente.</p>
+                <a href="#cotizacion" class="btn-cta">Consultar Trámites</a>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="swiper-slide slide-bg-4">
+            <div class="hero-content">
+                <span class="hero-tag">Tecnología BIM</span>
+                <h1>MODELADO DE ESTRUCTURAS BIM</h1>
+                <p>Modelado 3D para detección de interferencias, cómputos exactos e ingeniería de detalle.</p>
+                <a href="#cotizacion" class="btn-cta">Ver Modelado BIM</a>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="swiper-slide slide-bg-5">
+            <div class="hero-content">
+                <span class="hero-tag">Diseño Integral</span>
+                <h1>PROYECTO ARQUITECTÓNICO Y ESTRUCTURAL</h1>
+                <p>Proyectos integrales alineando la estética funcional con la estabilidad e ingeniería del edificio.</p>
+                <a href="#cotizacion" class="btn-cta">Pedir Presupuesto</a>
+            </div>
+        </div>
+    </div>
+    <div class="swiper-button-next" style="color: var(--primario);"></div>
+    <div class="swiper-button-prev" style="color: var(--primario);"></div>
+    </header>
+
+    <!-- Métricas / Indicadores -->
+    
+    <!-- Métricas con Íconos y Animación Contínua -->
+    <div class="metrics-bar">
+        <!-- Métrica 1 -->
+        <div class="metric-item">
+            <div class="metric-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="metric-number">100%</div>
+            <div class="metric-label">Rigurosidad Normativa</div>
+        </div>
+
+        <!-- Métrica 2 (Giro constante) -->
+        <div class="metric-item">
+            <div class="metric-icon spin-continuous"><i class="fas fa-cube"></i></div>
+            <div class="metric-number">BIM</div>
+            <div class="metric-label">Modelado & Detalle</div>
+        </div>
+
+        <!-- Métrica 3 (Pulso constante) -->
+        <div class="metric-item">
+            <div class="metric-icon pulse-continuous"><i class="fas fa-chart-line"></i></div>
+            <div class="metric-number">APU</div>
+            <div class="metric-label">Análisis de Precios Unitarios</div>
+        </div>
+    </div>
+    
+    <!-- Servicios Especializados -->
+    <!-- Servicios Especializados con Flip 3D -->
+    <section id="servicios" style="background-color: var(--gris-fondo);">
+        <div class="titulo-seccion" data-aos="fade-up">
+            <h2>Nuestros Servicios</h2>
+            <p>Pasá el cursor sobre cada tarjeta para conocer el detalle técnico</p>
+        </div>
+        <div class="servicios-grid">
+            
+            <!-- Tarjeta 1 -->
+            <div class="card-servicio" data-aos="fade-up">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="icon"><i class="fas fa-calculator"></i></div>
+                        <h3>Cálculo y Verificación Estructural</h3>
+                        <span class="flip-hint">Ver Detalle <i class="fas fa-sync-alt"></i></span>
+                    </div>
+                    <div class="card-back">
+                        <p>Dimensionamiento y análisis técnico riguroso en hormigón armado, estructuras metálicas y madera bajo normativas sismorresistentes vigentes.</p>
+                        <a href="#cotizacion" class="btn-card-back">Cotizar Servicio</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="card-servicio" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="icon"><i class="fas fa-file-signature"></i></div>
+                        <h3>Aprobaciones en DPDU</h3>
+                        <span class="flip-hint">Ver Detalle <i class="fas fa-sync-alt"></i></span>
+                    </div>
+                    <div class="card-back">
+                        <p>Gestión completa de carpetas técnicas, planos ejecutivos y visados ante la Dirección de Planeamiento y Desarrollo Urbano.</p>
+                        <a href="#cotizacion" class="btn-card-back">Cotizar Servicio</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="card-servicio" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="icon"><i class="fas fa-certificate"></i></div>
+                        <h3>Factibilidades y Finales de Obra</h3>
+                        <span class="flip-hint">Ver Detalle <i class="fas fa-sync-alt"></i></span>
+                    </div>
+                    <div class="card-back">
+                        <p>Tramitación integral de certificados de habitabilidad, factibilidades de servicios e inspecciones para la obtención del final de obra.</p>
+                        <a href="#cotizacion" class="btn-card-back">Cotizar Servicio</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4 -->
+            <div class="card-servicio" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="icon"><i class="fas fa-cubes"></i></div>
+                        <h3>Modelado de Estructuras BIM</h3>
+                        <span class="flip-hint">Ver Detalle <i class="fas fa-sync-alt"></i></span>
+                    </div>
+                    <div class="card-back">
+                        <p>Modelado 3D de alta precisión para detección anticipada de interferencias, cómputo exacto de materiales y coordinación técnica.</p>
+                        <a href="#cotizacion" class="btn-card-back">Cotizar Servicio</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 5 -->
+            <div class="card-servicio" data-aos="fade-up" data-aos-delay="400">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="icon"><i class="fas fa-drafting-compass"></i></div>
+                        <h3>Proyecto Arquitectónico y Estructural</h3>
+                        <span class="flip-hint">Ver Detalle <i class="fas fa-sync-alt"></i></span>
+                    </div>
+                    <div class="card-back">
+                        <p>Diseño integral que fusiona la funcionalidad espacial de la arquitectura con la solvencia e ingeniería estructural del edificio.</p>
+                        <a href="#cotizacion" class="btn-card-back">Cotizar Servicio</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 1: Cotizar Proyecto (Formulario) -->
+    <section id="cotizacion">
+        <div class="titulo-seccion" data-aos="fade-up">
+            <h2>Cotizar Proyecto</h2>
+            <p>Completá el formulario técnico y te responderemos con una estimación a la brevedad</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto;" class="form-container" data-aos="zoom-in">
+            <form action="/enviar" method="POST" class="form-grid">
+                <div>
+                    <input type="text" name="nombre" placeholder="Nombre completo / Empresa" required class="form-control">
+                </div>
+                <div>
+                    <input type="email" name="email" placeholder="Correo Electrónico" required class="form-control">
+                </div>
+                <div class="form-group-full">
+                    <select name="servicio" required class="form-control">
+                        <option value="" disabled selected>Seleccioná el servicio requerido...</option>
+                        <option value="Calculo y Verificacion Estructural">Cálculo y Verificación Estructural</option>
+                        <option value="Aprobaciones DPDU">Aprobaciones en DPDU</option>
+                        <option value="Factibilidades y Finales de Obra">Factibilidades, Habitabilidades y Finales de Obra</option>
+                        <option value="Modelado BIM">Modelado de Estructuras BIM</option>
+                        <option value="Proyecto Arquitectonico y Estructural">Proyecto Arquitectónico y Estructural</option>
+                    </select>
+                </div>
+                <div>
+                    <input type="number" name="superficie" placeholder="Superficie estimada (m²)" class="form-control">
+                </div>
+                <div>
+                    <input type="text" name="ubicacion" placeholder="Ubicación / Departamento" class="form-control">
+                </div>
+                <div class="form-group-full">
+                    <textarea name="mensaje" placeholder="Detalles del proyecto (tipo de estructura, estado del expediente, etc.)..." rows="4" required class="form-control"></textarea>
+                </div>
+                <div class="form-group-full">
+                    <button type="submit" class="btn-form-enviar" style="width: 100%; justify-content: center; border: none; cursor: pointer;">
+                        ENVIAR SOLICITUD DE PRESUPUESTO <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: Formas de Contacto Directo -->
+    <section id="contacto" style="background-color: var(--gris-fondo);">
+        <div class="titulo-seccion" data-aos="fade-up">
+            <h2>Formas de contacto</h2>
+            <p>Canales de atención directa para consultas inmediatas o reuniones</p>
+        </div>
+
+        <div class="contacto-info-grid" data-aos="zoom-in">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/5492641234567?text=Hola!%20Quisiera%20consultar%20por%20un%20proyecto." target="_blank" class="btn-social-contact" data-tooltip="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/rataplan_estudio" target="_blank" class="btn-social-contact" data-tooltip="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/company/rataplan" target="_blank" class="btn-social-contact" data-tooltip="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <!-- Correo Electrónico -->
+            <a href="mailto:contacto@rataplan.com.ar" class="btn-social-contact" data-tooltip="Enviar Correo">
+                <i class="fas fa-envelope"></i>
+            </a>
+
+            <!-- Ubicación -->
+            <a href="https://maps.google.com/?q=San+Juan,+Argentina" target="_blank" class="btn-social-contact" data-tooltip="Ubicación (San Juan)">
+                <i class="fas fa-map-marker-alt"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/5492641234567?text=Hola!%20Quisiera%20solicitar%20un%20presupuesto%20para%20un%20proyecto%20estructural." class="whatsapp-btn" target="_blank" title="Consulta Directa por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p>&copy; 2026 RATAPLAN Ingeniería & Cálculo Estructural | San Juan, Argentina</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        new Swiper(".mySwiper", {
+            loop: true,
+            autoplay: { delay: 6000, disableOnInteraction: false },
+            navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+        });
+    </script>
+</body>
+</html>

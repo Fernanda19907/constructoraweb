@@ -1,0 +1,123 @@
+:root {
+        --primario: #FF5E14;
+        --oscuro: #151515;
+        --fondo-gris: #F7F7F7;
+        --blanco: #FFFFFF;
+        --texto: #444444;
+    }
+
+    * { 
+        margin: 0; 
+        padding: 0; 
+        box-sizing: border-box; 
+        scroll-behavior: smooth; 
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        color: var(--texto);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    /* --- NAVEGACIÓN ROBUSTA --- */
+    nav {
+        background: rgba(21, 21, 21, 0.98);
+        padding: 0 8%;
+        height: 90px; /* Altura definida */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0; width: 100%; z-index: 2000;
+        border-bottom: 3px solid var(--primario);
+    }
+
+    /* --- FIX DEL SLIDER (Para que no se amontone) --- */
+    .swiper {
+        width: 100%;
+        height: 100vh;
+        z-index: 1;
+    }
+
+    .swiper-slide {
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        padding-left: 10%;
+        position: relative;
+    }
+
+    /* Overlay para que el texto siempre sea legible */
+    .swiper-slide::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 100%);
+    }
+
+    .hero-content {
+        position: relative;
+        color: white;
+        max-width: 800px;
+        z-index: 10;
+    }
+
+    /* --- BOTONES (Hover corregido) --- */
+    .btn-cta {
+        display: inline-block;
+        background: transparent;
+        color: white;
+        padding: 15px 40px;
+        border: 2px solid var(--primario);
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.4s ease;
+        cursor: pointer;
+    }
+
+    .btn-cta:hover {
+        background: var(--primario);
+        color: var(--blanco) !important; /* Forzamos que se vea el texto */
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 94, 20, 0.4);
+    }
+
+    /* --- SECCIONES --- */
+    section { padding: 100px 10%; scroll-margin-top: 90px; }
+    
+    .section-gris { background-color: var(--fondo-gris); }
+
+    .titulo-seccion { text-align: center; margin-bottom: 60px; }
+    .titulo-seccion h2 { font-size: 2.5rem; color: var(--oscuro); }
+
+    /* --- WHATSAPP Y REDES (Iconos) --- */
+    .whatsapp-btn {
+        position: fixed; bottom: 30px; right: 30px;
+        background: #25d366; color: white;
+        width: 65px; height: 65px; border-radius: 50%;
+        display: flex; justify-content: center; align-items: center;
+        font-size: 35px; z-index: 3000; text-decoration: none;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        transition: 0.3s;
+    }
+    .whatsapp-btn:hover { transform: scale(1.1); background: #128C7E; }
+
+    .insta-section {
+        padding: 60px 10%;
+        text-align: center;
+        background: var(--oscuro);
+        color: white;
+    }
+    .insta-btn {
+        display: inline-block;
+        margin-top: 20px;
+        color: var(--primario);
+        text-decoration: none;
+        font-weight: bold;
+        border: 2px solid var(--primario);
+        padding: 12px 25px;
+        transition: 0.3s;
+    }
+    .insta-btn:hover { background: var(--primario); color: white; }
